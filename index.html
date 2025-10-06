@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e1dde5, #81a4e0);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; 
+      min-height: 100vh; 
+      margin: 0;
+      padding: 20px;
+    }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      width: 400px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #2575fc;
+      outline: none;
+      box-shadow: 0 0 5px rgba(37,117,252,0.5);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2575fc;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #6a11cb;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>User Registration</h2>
+    <form id="userForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number">
+      </div>
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <input type="text" id="gender" placeholder="Male / Female">
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <input type="text" id="city" placeholder="Enter city">
+      </div>
+      <div class="form-group">
+        <label>Country</label>
+        <input type="text" id="country" placeholder="Enter country">
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" id="address" placeholder="Enter address">
+      </div>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+
+  <script>
+    
+    const firebaseConfig = {
+      apiKey: "AIzaSyBWL3omXqgiL_PPZnX_hCxvIOjmz_pLFPY",
+      authDomain: "form-cf60b.firebaseapp.com",
+      projectId: "form-cf60b",
+      storageBucket: "form-cf60b.appspot.com",
+      messagingSenderId: "523543543949",
+      appId: "1:523543543949:web:1fb376aba22aab8498e2c4"
+    };
+
+    
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    
+    document.getElementById("userForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      db.collection("users").add({
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        confirmPassword: document.getElementById("confirmPassword").value,
+        phone: document.getElementById("phone").value,
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        city: document.getElementById("city").value,
+        country: document.getElementById("country").value,
+        address: document.getElementById("address").value,
+        createdAt: new Date()
+      })
+      .then(() => {
+        alert("User Registered Successfully!");
+        document.getElementById("userForm").reset();
+      })
+      .catch((error) => {
+        console.error("Error adding document: ", error);
+      });
+    });
+  </script>
+</body>
+</html>
